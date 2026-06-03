@@ -80,6 +80,28 @@ async function run() {
       res.send(result)
     })
 
+    app.delete("/add-job/:id",async(req,res)=>{
+      const {id}=  req.params
+      const result= await collection.deleteOne({
+        _id:new ObjectId(id)
+      })
+      res.send(result)
+    })
+
+
+  
+    app.put("/add-job/:id",async(req,res)=>{
+      const {id}= req.params
+      const data = req.body;
+      const result = await collection.updateOne({
+        _id: new ObjectId(id)
+      },
+      {
+        $set:data
+
+      })
+      res.send(result)
+    })
 
     // single job
     app.get("/add/:id", async (req, res) => {
