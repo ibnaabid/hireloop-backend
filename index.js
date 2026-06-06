@@ -45,6 +45,8 @@ async function run() {
     const applyCollection =
       db.collection("applyNow");
 
+      const updateProfile = db.collection("logoProfile")
+
     // // add job
     // app.post("/add", async (req, res) => {
 
@@ -102,6 +104,15 @@ async function run() {
       })
       res.send(result)
     })
+
+    
+app.post("/Company", async (req, res) => {
+  const body = req.body;
+
+  const result = await updateProfile.insertOne(body);
+
+  res.send(result);
+});
 
     // single job
     app.get("/add/:id", async (req, res) => {
