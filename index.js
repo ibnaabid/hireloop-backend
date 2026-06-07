@@ -114,6 +114,16 @@ app.post("/Company", async (req, res) => {
   res.send(result);
 });
 
+
+
+app.get("/jobs/:id",async(req,res)=>{
+  const {id}= await req.params
+  const result = await collection.findOne({
+    _id: new ObjectId(id)
+  })
+  res.send(result)
+})
+
     // single job
     app.get("/add/:id", async (req, res) => {
 
